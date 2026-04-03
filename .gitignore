@@ -1,0 +1,42 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# dbt - build artifacts and logs
+dbt_core_snowflake/target/
+dbt_core_snowflake/dbt_packages/
+dbt_core_snowflake/logs/
+logs/
+
+# Evidence - credentials, build artifacts, cache
+dashboard/.evidence/
+dashboard/node_modules/
+dashboard/build/
+dashboard/static/data/
+dashboard/sources/**/connection.options.yaml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.*
+*.options.yaml
+
+# Lock files (uv)
+# uv.lock  # décommenter si tu ne veux pas versionner le lock
+
+# Misc
+*.log

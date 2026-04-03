@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: fact_trips
+    description: >
+      Table de faits principale : chaque ligne représente un trajet taxi
+      avec toutes ses dimensions et métriques enrichies.
+    columns:
+      - name: trip_id
+        description: "Clé surrogate unique du trajet"
+        data_tests:
+          - unique
+          - not_null
+      - name: pickup_date
+        description: "Date de prise en charge (sans heure)"
+        data_tests:
+          - not_null
+      - name: total_amount
+        description: "Montant total du trajet"
+        data_tests:
+          - not_null
+
+  - name: daily_summary
+    description: >
+      Résumé quotidien : volume de trajets, distances, revenus,
+      pourboires et vitesse moyenne par jour.
+    columns:
+      - name: trip_date
+        description: "Date du jour"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_trips
+        description: "Nombre total de trajets ce jour"
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: "Revenu total de la journée"
+
+  - name: zone_analysis
+    description: >
+      Analyse par zone TLC de départ : volume, revenus, distances moyennes,
+      pourboires, répartition temporelle et destinations fréquentes.
+    columns:
+      - name: pickup_location_id
+        description: "Identifiant de la zone TLC de départ"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_trips
+        description: "Nombre total de trajets depuis cette zone"
+        data_tests:
+          - not_null
+      - name: most_common_dropoff_zone
+        description: "Zone de destination la plus fréquente"
+
+  - name: hourly_patterns
+    description: >
+      Patterns de demande par heure, période de la journée et type de jour
+      (semaine vs weekend). Volume, revenus, vitesse, distances.
+    columns:
+      - name: pickup_hour
+        description: "Heure de prise en charge (0-23)"
+        data_tests:
+          - not_null
+      - name: time_of_day_category
+        description: "Période de la journée"
+        data_tests:
+          - not_null
+      - name: total_trips
+        description: "Nombre total de trajets pour cette combinaison heure/weekend"
+        data_tests:
+          - not_null

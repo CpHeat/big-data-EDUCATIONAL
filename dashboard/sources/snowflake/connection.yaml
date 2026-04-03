@@ -1,0 +1,14 @@
+# This file was automatically generated
+type: snowflake
+name: snowflake
+options:
+  account: FZXJIOB-CX48259
+  authenticator: userpass
+  database: NYC_TAXI_DB
+  resultPrefetch: 2
+  role: ACCOUNTADMIN
+  schema: base_marts
+  warehouse: COMPUTE_WH
+# Advanced Options, you probably don't want to change this
+buildOptions:
+  batchSize: 1000000

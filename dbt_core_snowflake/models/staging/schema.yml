@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_yellow_taxi_trips
+    description: >
+      Données Yellow Taxi NYC nettoyées et standardisées.
+      Filtrage des valeurs aberrantes, renommage en snake_case,
+      restriction aux trajets 2025 avec distance et montants cohérents.
+    columns:
+      - name: trip_id
+        description: "Clé surrogate unique du trajet (hash de vendor + dates + zones)"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vendor_id
+        description: "Identifiant du fournisseur TPEP (1=Creative Mobile, 2=VeriFone)"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2]
+
+      - name: pickup_datetime
+        description: "Date et heure de prise en charge"
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: "Date et heure de dépose"
+        data_tests:
+          - not_null
+
+      - name: passenger_count
+        description: "Nombre de passagers (saisi par le chauffeur)"
+        data_tests:
+          - not_null
+
+      - name: trip_distance
+        description: "Distance du trajet en miles (rapportée par le taximètre)"
+        data_tests:
+          - not_null
+
+      - name: pickup_location_id
+        description: "Zone TLC de prise en charge"
+        data_tests:
+          - not_null
+
+      - name: dropoff_location_id
+        description: "Zone TLC de dépose"
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        description: "Mode de paiement (1=Credit card, 2=Cash, 3=No charge, 4=Dispute, 5=Unknown, 6=Voided)"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6]
+
+      - name: fare_amount
+        description: "Montant de la course calculé par le taximètre"
+
+      - name: total_amount
+        description: "Montant total facturé au passager (hors pourboire cash)"

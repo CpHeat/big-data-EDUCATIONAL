@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_trip_metrics
+    description: >
+      Trajets enrichis avec métriques calculées : durée, vitesse moyenne,
+      catégories de distance et période temporelle, taux de pourboire,
+      coût par mile, indicateur weekend.
+    columns:
+      - name: trip_id
+        description: "Clé surrogate unique du trajet"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: trip_duration_minutes
+        description: "Durée du trajet en minutes (entre 1 et 720)"
+        data_tests:
+          - not_null
+
+      - name: distance_category
+        description: "Catégorie de distance : court (≤1mi), moyen (1-5mi), long (5-10mi), tres_long (>10mi)"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['court', 'moyen', 'long', 'tres_long']
+
+      - name: time_of_day_category
+        description: "Période de la journée : nuit (0-5h), rush_matin (6-9h), journee (10-15h), rush_soir (16-19h), soiree (20-23h)"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['nuit', 'rush_matin', 'journee', 'rush_soir', 'soiree']
+
+      - name: tip_category
+        description: "Catégorie de pourboire basée sur le ratio tip/fare"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['sans_pourboire', 'faible', 'standard', 'genereux', 'tres_genereux']
+
+      - name: average_speed_mph
+        description: "Vitesse moyenne du trajet en miles par heure"
+
+      - name: tip_percentage
+        description: "Pourboire en pourcentage du fare_amount"
+
+      - name: cost_per_mile
+        description: "Coût total par mile parcouru"
+
+      - name: is_weekend
+        description: "True si le trajet a lieu un samedi ou dimanche"
